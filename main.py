@@ -1,9 +1,9 @@
-from rubpy import Client, filters
+from rubka import Robot, Message
 
-bot = Client("VexGame")
+bot = Robot(token="توکن_ربات")
 
-@bot.on_message(filters.private)
-async def main(message):
+@bot.on_message(commands=["start"])
+async def start_handler(bot: Robot, message: Message):
     await message.reply("🎮 به ربات Vex Game خوش اومدی!")
 
 bot.run()
