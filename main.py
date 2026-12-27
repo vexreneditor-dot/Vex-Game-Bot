@@ -1,6 +1,12 @@
+import os
 from rubka import Robot, Message
 
-bot = Robot(token="توکن_ربات")
+TOKEN = os.getenv("BOT_TOKEN")
+
+if not TOKEN:
+    raise ValueError("توکن در تنظیمات گیت‌هاب پیدا نشد!")
+
+bot = Robot(token=TOKEN)
 
 @bot.on_message(commands=["start"])
 async def start_handler(bot: Robot, message: Message):
